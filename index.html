@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>⬛ Minecraft Signs Generator</title>
+  <style>
+    body { 
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+      background: linear-gradient(135deg, #0c0c0c, #1a1a1a); 
+      color: #eee; 
+      text-align: center; 
+      padding: 20px; 
+      min-height: 100vh;
+      margin: 0;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 30px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    }
+    textarea { 
+      width: 100%; 
+      height: 120px; 
+      margin: 20px 0; 
+      background: #222; 
+      color: #eee; 
+      border: 2px solid #444; 
+      padding: 15px; 
+      border-radius: 8px;
+      font-size: 16px;
+      resize: vertical;
+      box-sizing: border-box;
+    }
+    textarea:focus {
+      border-color: #666;
+      outline: none;
+    }
+    pre { 
+      background: #000; 
+      color: #eee; 
+      padding: 25px; 
+      overflow-x: auto; 
+      white-space: pre; 
+      line-height: 1.2; 
+      border-radius: 8px;
+      margin: 20px 0;
+      border: 1px solid #333;
+      min-height: 120px;
+      font-family: monospace;
+    }
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 20px 0;
+    }
+    .btn { 
+      background: linear-gradient(135deg, #444, #555); 
+      color: #fff; 
+      border: none; 
+      padding: 12px 24px; 
+      cursor: pointer; 
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    }
+    .btn:hover { 
+      background: linear-gradient(135deg, #555, #666); 
+      transform: translateY(-1px);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.4);
+    }
+    .btn:active {
+      transform: translateY(0);
+    }
+    .info {
+      background: #1a1a1a;
+      border: 1px solid #333;
+      border-radius: 6px;
+      padding: 15px;
+      margin: 20px 0;
+      text-align: left;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .info h3 {
+      margin-top: 0;
+      color: #ccc;
+    }
+    .grid-container {
+      background: #000;
+      color: #eee;
+      border: 2px solid #444;
+      padding: 15px;
+      border-radius: 8px;
+      margin: 20px auto;
+      text-align: center;
+      width: fit-content;
+    }
+    #editableGrid {
+      width: 250px;
+      height: 100px;
+      font-family: monospace;
+      font-size: 14px;
+      line-height: 1.4;
+      resize: none;
+      background: #000;
+      color: #eee;
+      border: 2px solid #444;
+      padding: 15px;
+      border-radius: 8px;
+      margin: 0 auto;
+      display: block;
+      overflow: hidden;
+    }
+    .button-container {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 20px 0;
+    }
+    @media (max-width: 600px) {
+      .controls, .button-container {
+        flex-direction: column;
+        align-items: center;
+      }
+      .btn {
+        width: 200px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="grid-container">
+    <h1>⬛ Minecraft Large Letters</h1>
+    <textarea id="textInput" placeholder="Type 1 character here... (A-Z, 0-9, punctuation, or special symbols)" maxlength="1"></textarea>
+    
+    <div class="controls">
+      <button class="btn" id="copy">📋 Copy Text</button>
+      <button class="btn" id="clear">🗑️ Clear</button>
+    </div>
+    
+    <pre id="out">Type something above to see your block text here!</pre>
+    
+    <div class="info">
+      <h3>ℹ️ How to use:</h3>
+      <p>• Type 1 character using letters A-Z, numbers 0-9, punctuation, and special symbols</p>
+      <p>• Special symbols available: star ⭐, heart ❤️, creeper 🟢, scooter 🛴</p>
+      <p>• To use special symbols, type: * for star, ♥ for heart, ^ for creeper, ~ for scooter</p>
+      <p>• Your text will automatically convert to block letters below</p>
+      <p>• Use "Copy Text" to copy with formatting</p>
+	  <p>• <a href="https://superfromnd.gitlab.io/bigsigns/">Credit superfromnd</a></p>
+    </div>
+    
+    <div class="info">
+      <h3>🎨 Custom Sign Editor:</h3>
+      
+      <div class="grid-container">
+        <textarea id="editableGrid" rows="4" cols="11">⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛
+⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛
+⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛
+⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛</textarea>
+      </div>
+      
+      <div class="button-container">
+        <button class="btn" id="copyGridButton">📋 Copy Grid</button>
+        <button class="btn" id="resetGridButton">🔄 Reset Grid</button>
+      </div>
+      
+      <p><strong>Instructions:</strong></p>
+      <p>• Click in the grid area to edit and create custom patterns</p>
+      <p>• Replace ⬛ with any characters you want (spaces, letters, symbols)</p>
+      <p>• Use the Copy button to copy the entire grid to your clipboard</p>
+      <p>• Use the Reset button to restore the original grid of black squares</p>
+	  <p>• <a href="https://youtu.be/WtkVVcT9QDM?si=PXky-Iy_ja6FaDvA">Credit Sir Derpol</a></p>
+    </div>
+  </div>
+
+  <script>
+    const textInput = document.getElementById('textInput');
+    const outEl = document.getElementById('out');
+    const copyBtn = document.getElementById('copy');
+    const clearBtn = document.getElementById('clear');
+    
+    const db = [
+      {'name': 'a', 'messages':['██████','█   █','██████','█   █']},
+      {'name': 'b', 'messages':['█████ ','█▄▄▄▄█','█▀▀▀▀█','█████ ']},
+      {'name': 'c', 'messages':['██████','█     ','█     ','██████']},
+      {'name': 'd', 'messages':['█████ ','█   █','█   █','█████ ']},
+      {'name': 'e', 'messages':['██████','█▄▄▄▄▄','█▀▀▀▀▀','██████']},
+      {'name': 'f', 'messages':['██████','█     ','██████','█     ']},
+      {'name': 'g', 'messages':['██████','█     ','█  ▀▀█','██████']},
+      {'name': 'h', 'messages':['█   █','█▄▄▄▄█','█▀▀▀▀█','█   █']},
+      {'name': 'i', 'messages':['██████','  ██  ','  ██  ','██████']},
+      {'name': 'j', 'messages':['██████','    █','█   █',' ████ ']},
+      {'name': 'k', 'messages':['█   █','█████ ','█   █','█   █']},
+      {'name': 'l', 'messages':['█     ','█     ','█     ','██████']},
+      {'name': 'm', 'messages':['██████','█ ▐▌ █','█ ▐▌ █','█   █']},
+      {'name': 'n', 'messages':['██  █','█ █ █','█ █ █','█  ██']},
+      {'name': 'o', 'messages':['██████','█   █','█   █','██████']},
+      {'name': 'p', 'messages':['█████ ','█   █','█████ ','█     ']},
+      {'name': 'q', 'messages':['████  ','█  █  ','█  █ ','  ███ █']},
+      {'name': 'r', 'messages':['█████ ','█   █','█████ ','█   █']},
+      {'name': 's', 'messages':[' █████','█▄▄▄▄▄','▀▀▀▀▀█','█████ ']},
+      {'name': 't', 'messages':['██████','  ██  ','  ██  ','  ██  ']},
+      {'name': 'u', 'messages':['█   █','█   █','█   █','██████']},
+      {'name': 'v', 'messages':['█   █','█   █','█   █','  ██  ']},
+      {'name': 'w', 'messages':['█   █','█ ▐▌ █','█ ▐▌ █','██████']},
+      {'name': 'x', 'messages':['██ ██',' ▀██▀ ',' ▄██▄ ','██ ██']},
+      {'name': 'y', 'messages':['██ ██',' ████ ','  ██  ','  ██  ']},
+      {'name': 'z', 'messages':['██████','  ▄▄█','█▀▀  ','██████']},
+      {'name': '0', 'messages':[' ████ ','█   █','█   █',' ████ ']},
+      {'name': '1', 'messages':['  ███ ','█  █ ','   █  ','██████']},
+      {'name': '2', 'messages':[' ████ ','▀ ▄▄█','█▀▀  ','██████']},
+      {'name': '3', 'messages':['█████ ','▄▄▄▄▄█','▀▀▀▀▀█','█████ ']},
+      {'name': '4', 'messages':['█   █','█   █','██████','    █']},
+      {'name': '5', 'messages':['██████','█▄▄▄▄▄','▀▀▀▀▀█','█████ ']},
+      {'name': '6', 'messages':[' ████ ','█     ','█▀▀▀▀█',' ████ ']},
+      {'name': '7', 'messages':['██████','█   █','    █','    █']},
+      {'name': '8', 'messages':[' ████ ','█▄▄▄▄█','█▀▀▀▀█',' ████ ']},
+      {'name': '9', 'messages':[' ████ ','█▄▄▄▄█','     █',' ████ ']},
+      {'name': '!', 'messages':['  ██  ','  ██  ','      ','  ██  ']},
+      {'name': '?', 'messages':[' ████ ','    █','  ██  ','  ██  ']},
+      {'name': '.', 'messages':['      ','      ','      ','  ██  ']},
+      {'name': ',', 'messages':['      ','      ','  ██  ','  ██  ']},
+      {'name': ':', 'messages':['      ','  ██  ','      ','  ██  ']},
+      {'name': '-', 'messages':['      ','██████','      ','      ']},
+      {'name': '+', 'messages':['      ','  ██  ','██████','  ██  ']},
+      {'name': ' ', 'messages':['      ','      ','      ','      ']},
+      {'name': 'star', 'messages':['  ██  ','██████',' ████ ','██  ██']},
+      {'name': 'heart', 'messages':['██  ██','██████',' ████ ','  ██  ']},
+      {'name': 'smile', 'messages':[' ████ ','█▚▚ ▚▚█','█ ▙▄▟ █',' ████ ']},
+      {'name': 'creeper', 'messages':['▄▄  ▄▄','██  ██',' ▄██▄ ','█▀▀▀█']},
+      {'name': 'scooter', 'messages':['▙▄▟   ','▐     ','▐     ','█▀▀▀█']}
+    ];
+    
+    function findCharacter(char) {
+      // Map special characters to their names
+      const specialMappings = {
+        '*': 'star',
+        '♥': 'heart',
+        ':)': 'smile',  // This won't work with single char limit, but kept for reference
+        '^': 'creeper',
+        '~': 'scooter'
+      };
+      
+      const mappedChar = specialMappings[char] || char.toLowerCase();
+      return db.find(item => item.name === mappedChar);
+    }
+    
+    function renderText(txt) {
+      if (!txt.trim()) {
+        return "Type something above to see your block text here!";
+      }
+      
+      // Limit to exactly 1 character
+      const singleChar = txt.slice(0, 1);
+      const charData = findCharacter(singleChar);
+      
+      if (charData) {
+        return charData.messages.join("\n");
+      } else {
+        // Fallback to space if character not found
+        const spaceData = findCharacter(' ');
+        return spaceData ? spaceData.messages.join("\n") : "Character not found";
+      }
+    }
+    
+    textInput.addEventListener('input', () => {
+      outEl.textContent = renderText(textInput.value);
+    });
+    
+    copyBtn.addEventListener('click', () => {
+      const text = outEl.textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        copyBtn.textContent = '✅ Copied!';
+        setTimeout(() => copyBtn.textContent = '📋 Copy Text', 2000);
+      }).catch(() => {
+        // Fallback for older browsers
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        copyBtn.textContent = '✅ Copied!';
+        setTimeout(() => copyBtn.textContent = '📋 Copy Text', 2000);
+      });
+    });
+    
+    clearBtn.addEventListener('click', () => {
+      textInput.value = '';
+      outEl.textContent = "Type something above to see your block text here!";
+      textInput.focus();
+    });
+    
+    // Auto-focus on load
+    textInput.focus();
+    
+    // Grid editor functionality
+    const originalGrid = `⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛
+⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛
+⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛
+⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛⬛`;
+
+    // Copy grid button - using the same approach as copy text button
+    document.getElementById('copyGridButton').addEventListener('click', () => {
+      const text = document.getElementById('editableGrid').value;
+      navigator.clipboard.writeText(text).then(() => {
+        document.getElementById('copyGridButton').textContent = '✅ Copied!';
+        setTimeout(() => document.getElementById('copyGridButton').textContent = '📋 Copy Grid', 2000);
+      }).catch(() => {
+        // Fallback for older browsers
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        document.getElementById('copyGridButton').textContent = '✅ Copied!';
+        setTimeout(() => document.getElementById('copyGridButton').textContent = '📋 Copy Grid', 2000);
+      });
+    });
+    
+    // Reset button functionality
+    document.getElementById('resetGridButton').addEventListener('click', () => {
+      document.getElementById('editableGrid').value = originalGrid;
+      document.getElementById('resetGridButton').textContent = '✅ Reset!';
+      setTimeout(() => document.getElementById('resetGridButton').textContent = '🔄 Reset Grid', 1000);
+    });
+  </script>
+</body>
+</html>
