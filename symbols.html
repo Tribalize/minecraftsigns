@@ -1,0 +1,240 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Minecraft Bedrock Symbols</title><style>
+    body { 
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+      background: linear-gradient(135deg, #0c0c0c, #1a1a1a); 
+      color: #eee; 
+      text-align: center; 
+      padding: 20px; 
+      min-height: 100vh;
+      margin: 0;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 30px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    }
+    a { color: #8dcaff; }
+    .sign-tabs { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin: 0 0 24px; border-bottom: 2px solid #444; padding: 0 8px; }
+    .sign-tabs a { padding: 12px 22px; border: 1px solid #555; border-bottom: 0; border-radius: 8px 8px 0 0; background: #222; color: #ddd; text-decoration: none; font-weight: 600; }
+    .sign-tabs a:hover { background: #383838; color: #fff; }
+    .sign-tabs a[aria-current="page"] { background: #375c32; border-color: #8cbd79; color: #fff; box-shadow: inset 0 3px #8cbd79; }
+    .sign-tabs a:focus-visible { outline: 3px solid #8dcaff; outline-offset: 3px; }
+
+    select { background: #222; color: #eee; padding: 10px; border: 1px solid #666; border-radius: 6px; font: inherit; }
+    .btn:disabled { opacity: .5; cursor: not-allowed; }
+    #gridStatus { max-width: 600px; }
+    textarea { 
+      width: 100%; 
+      height: 120px; 
+      margin: 20px 0; 
+      background: #222; 
+      color: #eee; 
+      border: 2px solid #444; 
+      padding: 15px; 
+      border-radius: 8px;
+      font-size: 16px;
+      resize: vertical;
+      box-sizing: border-box;
+    }
+    textarea:focus {
+      border-color: #666;
+      outline: none;
+    }
+    pre { 
+      background: #000; 
+      color: #eee; 
+      padding: 25px; 
+      overflow-x: auto; 
+      white-space: pre; 
+      line-height: 1.2; 
+      border-radius: 8px;
+      margin: 20px 0;
+      border: 1px solid #333;
+      min-height: 120px;
+      font-family: monospace;
+    }
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 20px 0;
+    }
+    .btn { 
+      background: linear-gradient(135deg, #444, #555); 
+      color: #fff; 
+      border: none; 
+      padding: 12px 24px; 
+      cursor: pointer; 
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    }
+    .btn:hover { 
+      background: linear-gradient(135deg, #555, #666); 
+      transform: translateY(-1px);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.4);
+    }
+    .btn:active {
+      transform: translateY(0);
+    }
+    .info {
+      background: #1a1a1a;
+      border: 1px solid #333;
+      border-radius: 6px;
+      padding: 15px;
+      margin: 20px 0;
+      text-align: left;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .info h3 {
+      margin-top: 0;
+      color: #ccc;
+    }
+    .grid-container {
+      background: #000;
+      color: #eee;
+      border: 2px solid #444;
+      padding: 15px;
+      border-radius: 8px;
+      margin: 20px auto;
+      text-align: center;
+      width: fit-content;
+    }
+    #editableGrid {
+      width: 250px;
+      height: 130px;
+      font-family: monospace;
+      font-size: 14px;
+      line-height: 1.4;
+      resize: none;
+      background: #000;
+      color: #eee;
+      border: 2px solid #444;
+      padding: 15px;
+      border-radius: 8px;
+      margin: 0 auto;
+      display: block;
+      overflow: hidden;
+    }
+    .button-container {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 20px 0;
+    }
+    @media (max-width: 600px) {
+      .controls, .button-container {
+        flex-direction: column;
+        align-items: center;
+      }
+      .btn {
+        width: 200px;
+      }
+    }
+  
+body { padding: 16px; } main { max-width: 1000px; margin: auto; }
+input,select { max-width:100%; box-sizing:border-box; padding:12px; background:#222; color:#fff; border:1px solid #666; border-radius:6px; font:inherit; }
+.filters { display:flex; gap:12px; flex-wrap:wrap; justify-content:center; align-items:center; }
+#symbols { display:grid; grid-template-columns:repeat(auto-fill,minmax(100px,1fr)); gap:8px; margin:24px 0; }
+.symbol { background:#222; color:#eee; border:1px solid #555; border-radius:8px; padding:12px 4px; cursor:pointer; min-height:90px; }
+.symbol:hover { background:#375c32; } button:focus-visible { outline:3px solid #8dcaff; }
+.glyph { display:block; font:30px 'Segoe UI Symbol',sans-serif; } small { display:block; margin-top:8px; }
+#status { min-height:1.5em; } #composer { height:100px; } .info { line-height:1.6; }
+#artGallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr)); gap:12px; margin:20px 0; }
+.art-card { min-width:0; background:#222; border:1px solid #555; border-radius:8px; padding:14px; }
+.art-card h3 { font-size:14px; color:#bbb; margin:0; }
+.art-preview { padding:12px 4px; margin:10px 0; min-height:56px; display:flex; align-items:center; justify-content:center; white-space:pre-wrap; overflow-wrap:anywhere; font:18px/1.5 'Segoe UI Symbol',monospace; }
+.art-actions { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; }
+.art-actions .btn { padding:8px 12px; width:auto; }
+</style></head><body><main><h1>Minecraft Bedrock Symbols</h1><nav class="sign-tabs" aria-label="Sign generators"><a href="index.html">Regular Signs</a><a href="hanging.html">Hanging Signs</a><a href="symbols.html" aria-current="page">Symbols</a></nav>
+<p>Click a character to copy it. Choose “Add to text” to build a message.</p>
+<div class="info"><strong>About compatibility</strong><p>This is a Unicode character library, not a verified list of every character accepted by Bedrock. Test symbols on your sign: game version, input field and resource-pack font can affect support. Browser previews are not Minecraft previews. Emoji and private-use characters especially may look different or appear as empty boxes.</p><p>Hanging signs have less room: copy short lines individually. Symbols here are ordinary text, not the large-letter patterns on the other tabs.</p></div>
+<section aria-labelledby="artHeading"><h2 id="artHeading">Custom Text Art</h2>
+<p>Decorative labels, borders and four-line sign examples. Change the text to personalize the previews.</p>
+<div class="filters"><label>Your label <input id="artLabel" value="Text" maxlength="30" placeholder="Text"></label></div>
+<p>Copy an example or add it to your text below to edit. Long decorations may wrap on signs, especially hanging signs.</p>
+<div id="artGallery"></div><p id="artStatus" role="status" aria-live="polite"></p></section>
+<h2>Character Library</h2>
+<div class="filters"><label>Search <input id="search" type="search" placeholder="heart, arrow, U+2588 or a symbol"></label><label>Category <select id="category"><option value="">All categories</option></select></label><label>Click action <select id="action"><option value="copy">Copy symbol</option><option value="add">Add to text</option></select></label></div>
+<p id="count"></p><div id="symbols"></div><div class="controls"><button class="btn" id="previous">Previous</button><span id="page"></span><button class="btn" id="next">Next</button></div>
+<details class="info"><summary>Explore any Unicode range</summary><p>For other languages, emoji or Bedrock-specific private-use glyphs, enter a hexadecimal code point (for example 4E00, 1F600 or E000). This explores 256 code points; it does not certify game support. Controls, unassigned characters and surrogates are omitted.</p><label>Starting code point <input id="codepoint" value="4E00" maxlength="8"></label> <button class="btn" id="explore">Explore range</button> <button class="btn" id="library">Back to library</button></details>
+<label for="composer">Your text</label><textarea id="composer" spellcheck="false" placeholder="Build or paste your sign text here"></textarea><div class="controls"><button class="btn" id="copyText">Copy text</button><button class="btn" id="clearText">Clear text</button></div><p id="status" role="status" aria-live="polite"></p>
+<p>Inspired by <a href="https://www.madeintext.com/minecraft-symbols/">MadeInText’s symbol collection</a>. Character names use the Unicode standard.</p>
+</main><script src="symbols-data.js"></script><script>
+const $ = id => document.getElementById(id);
+const hex = char => 'U+' + char.codePointAt(0).toString(16).toUpperCase().padStart(4,'0');
+let page=0, explored=null;
+const size=96;
+for(const name of new Set(symbolData.map(item=>item[2]))) { const option=document.createElement('option'); option.value=name; option.textContent=name; $('category').appendChild(option); }
+function filtered() {
+ const q=$('search').value.trim().toLowerCase();
+ return (explored || symbolData).filter(([char,name,group]) => (!$('category').value || group===$('category').value) && (!q || char===q || name.toLowerCase().includes(q) || hex(char).toLowerCase().includes(q)));
+}
+async function copy(value) {
+ if(!value) { $('status').textContent='Choose a character or enter some text first.'; return; }
+ try { if(!navigator.clipboard?.writeText) throw Error(); await navigator.clipboard.writeText(value); }
+ catch { const temp=document.createElement('textarea'); temp.value=value; document.body.appendChild(temp); temp.select(); let ok=false; try {ok=document.execCommand('copy');} catch {} temp.remove(); if(!ok) { $('composer').value=value; $('composer').focus(); $('composer').select(); $('status').textContent='Copy the selected text manually with Ctrl+C or your device’s Copy command.'; return; } }
+ $('status').textContent='Copied to clipboard.';
+}
+function render() {
+ const items=filtered(), pages=Math.max(1,Math.ceil(items.length/size)); page=Math.min(page,pages-1);
+ $('symbols').replaceChildren();
+ for(const [char,name,group] of items.slice(page*size,(page+1)*size)) {
+  const button=document.createElement('button'); button.className='symbol'; button.title=name+' — '+group; button.setAttribute('aria-label',name+' '+hex(char));
+  const glyph=document.createElement('span'); glyph.className='glyph'; glyph.textContent=char;
+  const code=document.createElement('small'); code.textContent=hex(char); button.append(glyph,code);
+  button.addEventListener('click',()=>{if($('action').value==='add') { const field=$('composer'); field.setRangeText(char,field.selectionStart,field.selectionEnd,'end'); $('status').textContent='Added '+hex(char)+' to your text.'; } else copy(char);});
+  $('symbols').appendChild(button);
+ }
+ $('count').textContent=items.length+' characters'+(items.length ? '' : ' — try another search.');
+ $('page').textContent=`Page ${page+1} of ${pages}`; $('previous').disabled=page===0; $('next').disabled=page>=pages-1;
+}
+for(const id of ['search','category']) $(id).addEventListener('input',()=>{page=0;render();});
+$('previous').addEventListener('click',()=>{page=Math.max(0,page-1);render();});
+$('next').addEventListener('click',()=>{page++;render();});
+$('copyText').addEventListener('click',()=>copy($('composer').value));
+$('clearText').addEventListener('click',()=>{$('composer').value='';$('status').textContent='Text cleared.';});
+$('explore').addEventListener('click',()=>{
+ const raw=$('codepoint').value.trim().replace(/^(U\+|0x)/i,'');
+ const start=/^[0-9a-f]{1,6}$/i.test(raw)?parseInt(raw,16):NaN;
+ if(!Number.isInteger(start)||start>0x10ffff) { $('status').textContent='Enter a hexadecimal code point from 0000 to 10FFFF.'; return; }
+ explored=[];
+ for(let cp=start;cp<Math.min(start+256,0x110000);cp++) {
+  const char=String.fromCodePoint(cp);
+  if(/[\p{Cc}\p{Cf}\p{Cs}\p{Cn}\p{Zl}\p{Zp}]/u.test(char)) continue;
+  explored.push([char,hex(char)+(cp>=0xe000&&cp<=0xf8ff?' private-use character':' Unicode character'),'Unicode explorer']);
+ }
+ $('search').value='';$('category').value='';page=0;render();
+});
+$('library').addEventListener('click',()=>{explored=null;$('search').value='';$('category').value='';page=0;render();});
+render();
+
+const artExamples = [["Star trail", "☆★☆ → ← ☆★☆"], ["Heart label", "♡ {text} ♡"], ["Diamond label", "◆ {text} ◆"], ["Star label", "★ {text} ★"], ["Flower label", "✿ {text} ✿"], ["Arrow label", "➜ {text}"], ["Framed label", "【{text}】"], ["Soft frame", "《 {text} 》"], ["Checkerboard", "■□■□■□■□■"], ["Diamond divider", "──◇──◇──"], ["Star divider", "═══★═══"], ["Heart divider", "─♡─♡─♡─"], ["Circle divider", "● · ○ · ● · ○"], ["Block fade", "░▒▓█▓▒░"], ["Mountain peaks", "╱╲╱╲╱╲"], ["Waves", "≈≈≈≈≈≈≈"], ["Corner line", "◣━━━━━◢"], ["Sparkles", "✧ · ✦ · ✧"], ["Floral divider", "❀─❀─❀"], ["Arrow trail", "»»───➤"], ["Tiny stars", "⋆ ⋆ ★ ⋆ ⋆"], ["Moon and stars", "☾ · ✦ · ☆"], ["Music label", "♫ {text} ♫"], ["Directions", "← {text} →"], ["Top border", "┌───────┐"], ["Bottom border", "└───────┘"], ["Double border", "╔═══════╗"], ["Diamond trail", "◇ ◆ ◇ ◆ ◇"], ["Welcome sign", "★─────★\nWELCOME\nTO {text}\n★─────★"], ["Home sign", "╭─────╮\n{text}\nHOME\n╰─────╯"], ["Shop sign", "◇─────◇\n{text}\nSHOP\n◇─────◇"], ["Notice sign", "! NOTICE !\n{text}\n────────\nTHANK YOU"]];
+function renderArt() {
+ $('artGallery').replaceChildren();
+ const label=$('artLabel').value.trim() || 'Text';
+ for(const [name,template] of artExamples) {
+  const value=template.replaceAll('{text}',label);
+  const card=document.createElement('article');card.className='art-card';
+  const title=document.createElement('h3');title.textContent=name;
+  const preview=document.createElement('div');preview.className='art-preview';preview.textContent=value;
+  const actions=document.createElement('div');actions.className='art-actions';
+  const copyButton=document.createElement('button');copyButton.className='btn';copyButton.textContent='Copy';copyButton.setAttribute('aria-label','Copy '+name);
+  copyButton.addEventListener('click',async()=>{await copy(value);$('artStatus').textContent=$('status').textContent;});
+  const addButton=document.createElement('button');addButton.className='btn';addButton.textContent='Add to text';addButton.setAttribute('aria-label','Add '+name+' to text');
+  addButton.addEventListener('click',()=>{const field=$('composer');field.value+=(field.value && !field.value.endsWith('\n')?'\n':'')+value;$('artStatus').textContent='Added '+name+' to Your text below.';});
+  actions.append(copyButton,addButton);card.append(title,preview,actions);$('artGallery').appendChild(card);
+ }
+}
+$('artLabel').addEventListener('input',renderArt);
+renderArt();
+</script></body></html>
